@@ -7,8 +7,7 @@ import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import './CategoryPage.css';
 
-const API_URL = 'http://localhost:5000/api';
-
+const API_URL = import.meta.env.VITE_API_URL || '/api';
 const CategoryPage = () => {
   const { category } = useParams();
   const navigate = useNavigate();
