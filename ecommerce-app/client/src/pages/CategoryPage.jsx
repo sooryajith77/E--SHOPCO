@@ -1,11 +1,13 @@
 
 
 // pages/CategoryPage.jsx
+
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import './CategoryPage.css';
+import { API_URL } from '../config/api';
 
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 const CategoryPage = () => {
