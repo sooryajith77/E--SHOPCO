@@ -1,62 +1,62 @@
-
+// 1. Load env vars at the VERY top
+const dotenv = require('dotenv');
+dotenv.config();
 
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
-
 const path = require('path'); 
-// Load env vars
-dotenv.config();
+
+// 2. Import models and routes AFTER env vars are loaded
 const { sequelize } = require('./models');
-// Import routes
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const cartRoutes = require('./routes/cartRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const wishlistRoutes = require('./routes/wishlistRoutes');
-// Add this with other route imports
 const addressRoutes = require('./routes/addressRoutes');
-const uploadRoutes = require('./routes/uploadRoutes'); // Add this
-
-
+const uploadRoutes = require('./routes/uploadRoutes');
 const brandRoutes = require("./routes/brandRoutes");
 
-
 const app = express();
+
+// 3. CORS Configuration (Handles Preflight)
+const corsOptions = {
+  origin: [
+    "http://localhost:5173",
+    "https://e--shopco.soorya8590.workers.dev"
+  ],
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions)); // Handle preflight requests explicitly
 
 // Body parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// CORS
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://e--shopco.soorya8590.workers.dev"
-  ],
-  credentials: true
-}));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
- // Mount routes
+// Mount routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/wishlist', wishlistRoutes);
-// Add this with other route mounts
 app.use('/api/addresses', addressRoutes);
-app.use('/api', uploadRoutes); // Add this - mounts /api/upload
-
+app.use('/api', uploadRoutes);
 app.use("/api/brands", brandRoutes);
+
 // Root route
 app.get('/', (req, res) => {
   res.json({ message: 'E-commerce API is running...' });
 });
 
-// // Error handler
+// Error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ success: false, message: 'Something went wrong!' });
@@ -70,22 +70,17 @@ const startServer = async () => {
     await sequelize.authenticate();
     console.log('Database connected successfully');
     
-    // Sync all models (set force: true only in development to drop tables)
-    await sequelize.sync({ alter: true });
+    // 4. Changed to alter: false for Neon serverless DB
+    await sequelize.sync({ alter: false });
     console.log('Models synchronized');
     
-    app.listen(PORT, () => {
+    // 5. Bind to 0.0.0.0 for Render
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`Server running on port ${PORT}`);
-      console.log(`API URL: http://localhost:${PORT}/api`);
     });
   } catch (error) {
     console.error('Unable to start server:', error);
   }
 };
 
- startServer();
-
-
-
-
-
+startServer();

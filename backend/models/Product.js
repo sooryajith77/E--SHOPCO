@@ -40,11 +40,17 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: true
     },
     // ✅ ADD THIS NEW FIELD
-    dressStyle: {
+        dressStyle: {
       type: DataTypes.STRING(100),
       allowNull: true,
       defaultValue: null
     },
+    style: {
+      type: DataTypes.STRING(100),
+      allowNull: true,
+      defaultValue: null
+    },
+    
     color: {
       type: DataTypes.STRING(50),
       allowNull: true
