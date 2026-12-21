@@ -6,7 +6,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path'); 
 
-// 2. Import models and routes AFTER env vars are loaded
+
 const { sequelize } = require('./models');
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
@@ -24,7 +24,7 @@ const app = express();
 const corsOptions = {
   origin: [
     "http://localhost:5173",
-    "https://e--shopco.soorya8590.workers.dev"
+    "https://e-shopco.vercel.app"
   ],
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
