@@ -3,7 +3,7 @@
 // API service for making HTTP requests to PostgreSQL backend
 const API_URL =
   import.meta.env.VITE_API_URL ||
-  "http://localhost:5000/api";
+  "https://e-shopco-vos3.vercel.app";
 // Helper function for handling responses
 const handleResponse = async (response) => {
   if (!response.ok) {
@@ -13,8 +13,7 @@ const handleResponse = async (response) => {
   return response.json();
 };
 
-// Get token from localStorage
-// Change this:
+
 
 
 // To this:
