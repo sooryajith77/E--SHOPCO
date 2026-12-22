@@ -83,24 +83,23 @@
 
 // module.exports = sequelize;
 
-
-// Force IPv4 priority (Node 17+ / serverless)
 const dns = require('dns');
 dns.setDefaultResultOrder('ipv4first');
 
 const { Sequelize } = require('sequelize');
-const dotenv = require('dotenv');
-dotenv.config();
-// Also load .env.local if present (from `vercel env pull`)
-try { dotenv.config({ path: '.env.local' }); } catch {}
 
-// Prefer pooled URL for app runtime
+if (process.env.NODE_ENV !== 'production') {
+  const dotenv = require('dotenv');
+  dotenv.config();
+  try { dotenv.config({ path: '.env.local' }); } catch {}
+}
+
 const connectionUrl =
   process.env.DATABASE_URL_POOLED ||
   process.env.DATABASE_URL;
 
 if (!connectionUrl) {
-  console.error('❌ No DATABASE_URL or DATABASE_URL_POOLED found in env');
+  throw new Error('No DATABASE_URL or DATABASE_URL_POOLED found in env');
 }
 
 const sequelize = new Sequelize(connectionUrl, {
@@ -113,7 +112,7 @@ const sequelize = new Sequelize(connectionUrl, {
     },
   },
   pool: {
-    max: 2,        // serverless: keep small
+    max: 2,
     min: 0,
     acquire: 30000,
     idle: 10000,
